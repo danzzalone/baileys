@@ -1,0 +1,37 @@
+syntax = "proto3";
+package azazel.waproto.d20261201;
+
+message ContextInfo {
+  string stanzaId = 1;
+  string participant = 2;
+  bool isForwarded = 3;
+  uint32 forwardingScore = 4;
+  repeated string mentionedJid = 5;
+  bool isSecret = 115;
+  bool isProtected = 116;
+  // Field 117 disanitasi otomatis oleh proto_117_patch.js
+}
+
+message LocationMessage {
+  double degreesLatitude = 1;
+  double degreesLongitude = 2;
+  string name = 3;
+  string address = 4;
+  string url = 5;
+}
+
+message AudioStickerPayload {
+  bytes stickerWebp = 1;
+  bytes audioOgg = 2;
+  string packname = 3;
+  string author = 4;
+  bool ptt = 5;
+}
+
+message UniversalMessage {
+  string conversation = 1;
+  bytes rawProto = 88;
+  LocationMessage location = 90;
+  AudioStickerPayload audioSticker = 95;
+  ContextInfo contextInfo = 100;
+}
